@@ -1,11 +1,28 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const Settings = () => {
   return (
-    <div className="max-w-4xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <motion.div 
+      variants={{
+        hidden: { opacity: 0 },
+        show: {
+          opacity: 1,
+          transition: {
+            staggerChildren: 0.1
+          }
+        }
+      }}
+      initial="hidden"
+      animate="show"
+      className="max-w-4xl mx-auto space-y-6"
+    >
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Settings</h1>
 
-      <div className="glass-card p-6 sm:p-8">
+      <motion.div 
+        variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
+        className="glass-card p-6 sm:p-8"
+      >
         <h2 className="text-lg font-bold mb-6 text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-4">Profile Settings</h2>
         
         <form className="space-y-6">
@@ -47,14 +64,22 @@ const Settings = () => {
           </div>
 
           <div className="flex justify-end pt-4">
-            <button type="button" className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors shadow-lg shadow-blue-500/30">
+            <motion.button 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              type="button" 
+              className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors shadow-lg shadow-blue-500/30"
+            >
               Save Changes
-            </button>
+            </motion.button>
           </div>
         </form>
-      </div>
+      </motion.div>
       
-      <div className="glass-card p-6 sm:p-8">
+      <motion.div 
+        variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
+        className="glass-card p-6 sm:p-8"
+      >
         <h2 className="text-lg font-bold mb-6 text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-4">Notifications</h2>
         <div className="space-y-4">
           <div className="flex items-center justify-between">
@@ -78,8 +103,8 @@ const Settings = () => {
             </label>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

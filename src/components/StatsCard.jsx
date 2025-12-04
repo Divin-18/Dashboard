@@ -1,10 +1,18 @@
 import React from 'react';
 import { ArrowUp, ArrowDown } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { cn } from '../lib/utils';
 
 const StatsCard = ({ title, value, change, trend, icon: Icon, colorClass }) => {
   return (
-    <div className="glass-card p-6 transition-transform hover:scale-[1.02] duration-300">
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      whileHover={{ y: -5 }}
+      className="glass-card p-6"
+    >
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400">{title}</p>
@@ -21,7 +29,7 @@ const StatsCard = ({ title, value, change, trend, icon: Icon, colorClass }) => {
         </span>
         <span className="text-gray-500 dark:text-gray-400 ml-2">vs last month</span>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

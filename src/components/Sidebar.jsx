@@ -1,7 +1,10 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Users, Settings, LogOut, X } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { cn } from '../lib/utils';
+
+const MotionLink = motion(Link);
 
 const Sidebar = ({ isOpen, onClose }) => {
   const location = useLocation();
@@ -44,12 +47,14 @@ const Sidebar = ({ isOpen, onClose }) => {
             const Icon = link.icon;
             const isActive = location.pathname === link.path;
             return (
-              <Link
+              <MotionLink
                 key={link.path}
                 to={link.path}
                 onClick={() => window.innerWidth < 1024 && onClose()}
+                whileHover={{ scale: 1.02, x: 5 }}
+                whileTap={{ scale: 0.95 }}
                 className={cn(
-                  "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
+                  "flex items-center gap-3 px-4 py-3 rounded-xl transition-colors duration-200 group",
                   isActive
                     ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400"
                     : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100"
@@ -57,19 +62,21 @@ const Sidebar = ({ isOpen, onClose }) => {
               >
                 <Icon size={20} className={cn("transition-colors", isActive ? "text-blue-600 dark:text-blue-400" : "group-hover:text-blue-600 dark:group-hover:text-blue-400")} />
                 <span className="font-medium">{link.name}</span>
-              </Link>
+              </MotionLink>
             );
           })}
         </nav>
 
         <div className="p-4 border-t border-gray-200 dark:border-gray-800">
-          <Link
+          <MotionLink
             to="/login"
-            className="flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 rounded-xl transition-all duration-200 group"
+            whileHover={{ scale: 1.02, x: 5 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 rounded-xl transition-colors duration-200 group"
           >
             <LogOut size={20} className="group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors" />
             <span className="font-medium">Logout</span>
-          </Link>
+          </MotionLink>
         </div>
       </div>
     </>
